@@ -1,0 +1,38 @@
+[project]
+name = "technical-interview-model"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Sofiya Povargo", email = "sofiyapovargo@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "openai>=3.19.2",
+    "pandas>=3.0.6",
+    "pyannote-audio>=4.0.7",
+    "pydantic>=2.13.5",
+    "python-dotenv>=1.2.3",
+    "soundfile>=0.14.0",
+    "torch>=2.14.0",
+    "tqdm>=4.70.1",
+    "youtube-transcript-api>=1.2.4",
+    "yt-dlp>=2026.8.19",
+]
+
+[project.scripts]
+technical-interview-model = "technical_interview_model:main"
+
+[build-system]
+requires = ["uv_build>=0.12.17,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "ruff>=0.16.9",
+    "ty>=0.0.84",
+]
