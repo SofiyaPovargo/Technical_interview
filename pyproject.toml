@@ -8,14 +8,26 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
+    "alembic>=1.20.0",
+    "fastapi>=0.143.3",
+    "ipykernel>=7.4.0",
     "openai>=3.19.2",
     "pandas>=3.0.6",
+    "psycopg[binary]>=3.3.6",
     "pyannote-audio>=4.0.7",
     "pydantic>=2.13.5",
+    "pydantic-settings>=2.16.0",
+    "pymorphy3>=2.0.6",
     "python-dotenv>=1.2.3",
+    "pyyaml>=6.0.3",
+    "qdrant-client>=1.19.1",
+    "razdel>=0.5.0",
+    "sentence-transformers>=6.1.0",
     "soundfile>=0.14.0",
+    "sqlalchemy>=2.1.1",
     "torch>=2.14.0",
     "tqdm>=4.70.1",
+    "uvicorn[standard]>=0.54.0",
     "youtube-transcript-api>=1.2.4",
     "yt-dlp>=2026.8.19",
 ]
@@ -32,7 +44,9 @@ pythonpath = ["src"]
 
 [dependency-groups]
 dev = [
+    "httpx>=0.28.1",
     "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
     "ruff>=0.16.9",
     "ty>=0.0.84",
 ]
