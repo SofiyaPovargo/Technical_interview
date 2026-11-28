@@ -10,6 +10,7 @@ requires-python = ">=3.13"
 dependencies = [
     "alembic>=1.20.0",
     "fastapi>=0.143.3",
+    "faster-whisper>=1.2.1",
     "ipykernel>=7.4.0",
     "openai>=3.19.2",
     "pandas>=3.0.6",
@@ -19,10 +20,12 @@ dependencies = [
     "pydantic-settings>=2.16.0",
     "pymorphy3>=2.0.6",
     "python-dotenv>=1.2.3",
+    "python-multipart>=0.0.34",
     "pyyaml>=6.0.3",
     "qdrant-client>=1.19.1",
     "razdel>=0.5.0",
     "sentence-transformers>=6.1.0",
+    "silero-vad>=6.3",
     "soundfile>=0.14.0",
     "sqlalchemy>=2.1.1",
     "torch>=2.14.0",
@@ -33,7 +36,7 @@ dependencies = [
 ]
 
 [project.scripts]
-technical-interview-model = "technical_interview_model:main"
+technical-interview-model = "technical_interview_model.api.main:run"
 
 [build-system]
 requires = ["uv_build>=0.12.17,<0.13.0"]

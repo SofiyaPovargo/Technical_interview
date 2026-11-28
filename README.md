@@ -43,6 +43,57 @@ LLM классифицирует роль каждого спикера (`interv
 
 Собирает разметку всех видео в единый файл `data/interim/dataset_by_roles.json`, группируя реплики по ролям и добавляя статистику по датасету.
 
+## Приложение-интервьюер с распознаванием голоса
+
+Веб-приложение проводит техническое интервью: записывает ответ кандидата с
+микрофона, распознаёт речь, генерирует реплику интервьюера дообученной моделью
+Qwen2.5-1.5B и сохраняет сценарий интервью в PostgreSQL.
+
+Поток: `браузер (микрофон) → VAD (silero) → ASR (faster-whisper) → Qwen2.5 + LoRA → ответ → (озвучка браузером) → PostgreSQL`.
+
+### Запуск
+
+```bash
+docker compose up -d          # Qdrant + PostgreSQL
+uv run technical-interview-model
+# либо: uv run uvicorn technical_interview_model.api.main:app --reload
+```
+
+Открыть `http://127.0.0.1:8000`. Нажать «Прогрев» (загрузить модель), затем
+«Начать интервью» и говорить в микрофон (или ввести ответ текстом).
+
+Первый запуск скачивает модель Qwen (~3 ГБ) и модель Whisper. Требуется
+`ffmpeg` (для декодирования webm из браузера) и валидный `HF_TOKEN` в `.env`.
+
+### Модель
+
+- По умолчанию `LLM_MODEL_REPO=Qwen/Qwen2.5-1.5B-Instruct` (базовая).
+- После дообучения укажите merged-репозиторий:
+  `LLM_MODEL_REPO=<login>/qwen2.5-1.5b-ds-interviewer-merged`.
+  Скрипты обучения — в `../course_project/training/` (см. `training/README.md`).
+
+### Ключевые переменные `.env`
+
+```
+POSTGRES_USER / POSTGRES_PASSWORD / POSTGRES_DB
+HF_TOKEN=...
+LLM_MODEL_REPO=Qwen/Qwen2.5-1.5B-Instruct
+LLM_DEVICE=auto
+ASR_MODEL_SIZE=small
+ASR_DEVICE=cpu
+ASR_COMPUTE_TYPE=int8
+```
+
+### API
+
+- `POST /api/warmup` — загрузить модель заранее.
+- `POST /api/sessions` — создать сессию (генерирует вступительный вопрос).
+- `POST /api/sessions/{id}/turn` — аудио → `{transcript, reply}`.
+- `POST /api/sessions/{id}/text` — текстовый ход (для тестов без микрофона).
+- `GET /api/sessions/{id}` — сессия и ходы.
+- `GET /api/sessions/{id}/export` — сценарий интервью в JSON.
+- `GET /healthz`, `GET /docs` (Swagger).
+
 ## Проверка качества
 
 ```bash

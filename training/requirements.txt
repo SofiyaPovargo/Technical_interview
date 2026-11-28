@@ -1,0 +1,13 @@
+# Colab (T4). Unsloth pins its own compatible versions of trl/peft/transformers.
+# Install in this order to avoid resolver conflicts:
+#   pip install -q unsloth
+#   pip install -q --upgrade --no-cache-dir unsloth unsloth_zoo
+unsloth
+unsloth_zoo
+trl
+peft
+transformers
+datasets
+accelerate
+bitsandbytes
+huggingface_hub

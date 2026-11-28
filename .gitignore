@@ -13,3 +13,17 @@ data/
 .env
 # local editor settings (may contain dev DB credentials)
 .vscode/settings.json
+
+# caches, logs, scratch
+.pytest_cache/
+.ruff_cache/
+logs/
+*.log
+notebooks/
+.DS_Store
+
+# local model artifacts and generated audio/sessions
+outputs/
+merged/
+*.safetensors
+data/sessions/
